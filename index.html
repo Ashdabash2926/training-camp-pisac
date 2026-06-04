@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Training Camp Pisac | Muay Thai · Boxeo · MMA · Valle Sagrado, Cusco</title>
+  <meta name="description" content="Training Camp Pisac — campamento de artes marciales y gimnasio en el Valle Sagrado, Cusco. Muay Thai, Boxeo, Kickboxing, MMA y entrenamiento funcional a 2.972 m. Fundado por Omar Rondón." />
+  <meta property="og:title" content="Training Camp Pisac | Artes Marciales en el Valle Sagrado" />
+  <meta property="og:description" content="Muay Thai · Boxeo · Kickboxing · MMA · Gimnasio funcional. Entrena en Písac, Cusco — Valle Sagrado de los Incas." />
+  <meta property="og:image" content="assets/logo.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/logo.jpg" />
+  <link rel="apple-touch-icon" href="assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,900&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --accent: #d6452b;        /* combat / Andean clay terracotta */
+      --accent-dark: #b3361f;
+      --accent-light: #ef6a4f;
+      --gold: #e0a43b;          /* Andean maize / high-altitude sun */
+      --gold-dark: #c4882a;
+      --bg: #0b0a09;            /* warm near-black */
+      --surface: #14110f;
+      --surface2: #1d1916;
+      --border: #2a2521;
+      --text: #f5f1ea;          /* warm white */
+      --muted: #9a8f82;         /* warm muted */
+      --muted-dark: #6f655b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Barlow', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Barlow Condensed', sans-serif; }
+    img { display: block; max-width: 100%; }
+
+    ::selection { background: var(--accent); color: #fff; }
+
+    /* Logo treatment — black artwork on white JPG → invert to white on dark */
+    .logo-invert { filter: invert(1) brightness(1.06) contrast(1.05); }
+
+    /* ===================== NAV ===================== */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      transition: background 0.3s, backdrop-filter 0.3s, box-shadow 0.3s;
+    }
+    #navbar.scrolled {
+      background: rgba(11, 10, 9, 0.92);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; }
+    .brand img { width: 42px; height: 42px; object-fit: contain; }
+    .brand-word {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+      font-size: 1.35rem; color: #fff; line-height: 0.92;
+      letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .brand-word .sub {
+      display: block; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.42em;
+      color: var(--gold); text-transform: uppercase; margin-top: 1px;
+    }
+
+    .nav-link {
+      position: relative; font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.02rem; font-weight: 600; letter-spacing: 0.09em;
+      text-transform: uppercase; color: #cbbfb2; transition: color 0.2s; text-decoration: none;
+    }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+      background: var(--accent); transition: width 0.25s;
+    }
+    .nav-link:hover { color: #fff; }
+    .nav-link:hover::after { width: 100%; }
+
+    /* Language toggle */
+    .lang-toggle {
+      display: inline-flex; align-items: center; border: 1px solid var(--border);
+      border-radius: 4px; overflow: hidden; background: var(--surface);
+    }
+    .lang-toggle button {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.8rem;
+      letter-spacing: 0.08em; padding: 0.32rem 0.6rem; background: transparent;
+      color: var(--muted); border: none; cursor: pointer; transition: background 0.2s, color 0.2s;
+    }
+    .lang-toggle button.active { background: var(--accent); color: #fff; }
+
+    /* Buttons */
+    .btn-accent {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      background: var(--accent); color: #fff; font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.62rem 1.5rem; border-radius: 4px; border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s; text-decoration: none;
+    }
+    .btn-accent:hover { background: var(--accent-dark); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(214,69,43,0.4); }
+    .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      background: transparent; color: #fff; font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.62rem 1.5rem; border-radius: 4px; border: 2px solid rgba(245,241,234,0.35);
+      cursor: pointer; transition: border-color 0.2s, background 0.2s, transform 0.15s; text-decoration: none;
+    }
+    .btn-outline:hover { border-color: var(--gold); background: rgba(224,164,59,0.08); transform: translateY(-1px); }
+    .btn-wa { background: #25d366; color: #07241a; }
+    .btn-wa:hover { background: #1fb959; box-shadow: 0 8px 24px rgba(37,211,102,0.35); }
+
+    /* ===================== HERO ===================== */
+    #hero {
+      position: relative; min-height: 100svh; display: flex; align-items: center;
+      overflow: hidden; background:
+        radial-gradient(120% 80% at 80% -10%, rgba(214,69,43,0.18) 0%, transparent 55%),
+        radial-gradient(90% 70% at 10% 110%, rgba(224,164,59,0.10) 0%, transparent 60%),
+        linear-gradient(180deg, #0b0a09 0%, #100d0b 100%);
+    }
+    /* Optional ambience photo — degrades gracefully to the gradient above */
+    .hero-photo {
+      position: absolute; inset: 0; background-size: cover; background-position: center;
+      background-image: url('https://images.unsplash.com/photo-1549824506-b7045a6f4be4?w=1920&q=80');
+      opacity: 0.16; mix-blend-mode: luminosity; z-index: 0;
+      animation: hero-zoom 24s ease-out forwards; transform-origin: center;
+    }
+    @keyframes hero-zoom { 0% { transform: scale(1.18); } 100% { transform: scale(1); } }
+
+    /* Andes ridgeline silhouettes */
+    .ridge { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; pointer-events: none; z-index: 1; }
+    .ridge.back { opacity: 0.5; }
+    .ridge.front { opacity: 0.9; }
+
+    /* Grain */
+    #hero::before {
+      content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0.5;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    }
+
+    .hero-watermark {
+      position: absolute; right: -8%; top: 50%; transform: translateY(-50%);
+      width: min(54vw, 640px); opacity: 0.05; z-index: 1; pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.7rem; font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 0.82rem; letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold);
+    }
+    .hero-eyebrow::before { content: ''; width: 34px; height: 2px; background: var(--gold); }
+
+    .hero-headline {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+      font-size: clamp(3.1rem, 8.2vw, 7.6rem); line-height: 0.9; letter-spacing: -0.01em; text-transform: uppercase;
+    }
+    .hero-headline .accent { color: var(--accent); }
+    .hero-headline .gold { color: var(--gold); }
+
+    .hero-line { display: block; overflow: hidden; }
+    .hero-line > span {
+      display: block; transform: translateY(110%);
+      animation: rise 0.9s cubic-bezier(0.16,1,0.3,1) forwards;
+    }
+    @keyframes rise { to { transform: translateY(0); } }
+    .hero-line:nth-child(1) > span { animation-delay: 0.35s; }
+    .hero-line:nth-child(2) > span { animation-delay: 0.5s; }
+    .hero-line:nth-child(3) > span { animation-delay: 0.65s; }
+
+    .fade-up { opacity: 0; animation: fadeUp 0.8s ease forwards; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero-stats { display: flex; align-items: center; gap: 1.8rem; flex-wrap: wrap; }
+    .hero-stat-num { font-family: 'Barlow Condensed', sans-serif; font-size: 1.9rem; font-weight: 800; color: var(--gold); line-height: 1; }
+    .hero-stat-label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted-dark); margin-top: 0.3rem; }
+    .hero-stat-divider { width: 1px; height: 34px; background: var(--border); }
+
+    /* ===================== SECTION HELPERS ===================== */
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.8rem;
+      letter-spacing: 0.32em; text-transform: uppercase; color: var(--accent);
+      display: inline-flex; align-items: center; gap: 0.75rem;
+    }
+    .section-label::before { content: ''; width: 30px; height: 2px; background: var(--accent); }
+    .section-heading { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; text-transform: uppercase; line-height: 0.95; }
+    .accent { color: var(--accent); }
+    .gold { color: var(--gold); }
+    .accent-divider { width: 52px; height: 3px; background: var(--accent); border-radius: 2px; }
+
+    /* ===================== DISCIPLINE CARDS ===================== */
+    .disc-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: 2.25rem; position: relative; overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+    .disc-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent); }
+    .disc-card:hover { transform: translateY(-6px); border-color: rgba(214,69,43,0.45); box-shadow: 0 22px 50px rgba(214,69,43,0.16); }
+    .disc-icon {
+      width: 58px; height: 58px; border-radius: 8px; background: rgba(214,69,43,0.12);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; transition: background 0.3s;
+    }
+    .disc-card:hover .disc-icon { background: rgba(214,69,43,0.22); }
+    .disc-tag {
+      position: absolute; top: 1.5rem; right: 1.5rem; font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--gold); border: 1px solid rgba(224,164,59,0.4); padding: 0.2rem 0.6rem; border-radius: 20px;
+    }
+    .disc-feature { display: flex; align-items: center; gap: 0.6rem; font-size: 0.92rem; color: #b8ac9d; }
+    .disc-feature::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+    /* ===================== FEATURE / WHY ===================== */
+    .why-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 2rem;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .why-card:hover { transform: translateY(-4px); border-color: rgba(224,164,59,0.4); }
+    .why-icon { width: 50px; height: 50px; border-radius: 8px; background: rgba(224,164,59,0.12); display: flex; align-items: center; justify-content: center; margin-bottom: 1.1rem; }
+
+    /* ===================== SCHEDULE ===================== */
+    .sched-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .sched-day { padding: 1rem 1.25rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .sched-day:last-child { border-bottom: none; }
+    .sched-dayname {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.05rem; text-transform: uppercase;
+      letter-spacing: 0.06em; min-width: 110px; color: #fff;
+    }
+    .sched-slots { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .sched-slot {
+      display: inline-flex; flex-direction: column; gap: 1px; padding: 0.4rem 0.7rem;
+      background: var(--surface2); border: 1px solid var(--border); border-radius: 5px; border-left: 3px solid var(--accent);
+    }
+    .sched-slot .t { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.85rem; color: var(--gold); letter-spacing: 0.04em; }
+    .sched-slot .c { font-size: 0.74rem; color: var(--muted); }
+    .sched-slot.rest { border-left-color: var(--muted-dark); }
+    .sched-slot.rest .t { color: var(--muted); }
+
+    /* ===================== PRICING ===================== */
+    .price-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 2.5rem 2rem; position: relative; transition: transform 0.3s, box-shadow 0.3s; }
+    .price-card:hover { transform: translateY(-4px); }
+    .price-card.featured { background: var(--surface2); border-color: var(--accent); box-shadow: 0 0 60px rgba(214,69,43,0.18); }
+    .price-badge {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--accent); color: #fff;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.14em;
+      text-transform: uppercase; padding: 0.25rem 1rem; border-radius: 20px; white-space: nowrap;
+    }
+    .price-amount { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 3.2rem; line-height: 1; }
+    .price-feature { display: flex; align-items: center; gap: 0.6rem; font-size: 0.92rem; color: #b8ac9d; padding: 0.4rem 0; }
+
+    /* ===================== FAQ ===================== */
+    .faq-item { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; transition: border-color 0.3s; }
+    .faq-item.open { border-color: rgba(214,69,43,0.45); }
+    .faq-q {
+      width: 100%; background: var(--surface); border: none; color: #fff; text-align: left;
+      padding: 1.3rem 1.6rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.12rem;
+      letter-spacing: 0.02em; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; transition: background 0.2s;
+    }
+    .faq-q:hover { background: var(--surface2); }
+    .faq-icon { width: 24px; height: 24px; border-radius: 50%; background: rgba(214,69,43,0.14); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background 0.2s, transform 0.3s; }
+    .faq-item.open .faq-icon { background: var(--accent); transform: rotate(45deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; background: var(--surface2); }
+    .faq-a.open { max-height: 340px; }
+    .faq-a-inner { padding: 0 1.6rem 1.4rem; color: #b0a496; font-size: 0.95rem; line-height: 1.7; }
+
+    /* ===================== FORM ===================== */
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-label { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; color: #b8ac9d; }
+    .form-input {
+      background: var(--surface2); border: 1px solid var(--border); border-radius: 5px; color: #fff;
+      font-family: 'Barlow', sans-serif; font-size: 0.95rem; padding: 0.8rem 1rem; outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s; width: 100%;
+    }
+    .form-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(214,69,43,0.14); }
+    .form-input option { background: var(--surface2); }
+
+    /* ===================== REVEAL ===================== */
+    .reveal { opacity: 0; transform: translateY(38px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-46px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(46px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+    .delay-100 { transition-delay: 0.1s; } .delay-200 { transition-delay: 0.2s; }
+    .delay-300 { transition-delay: 0.3s; } .delay-400 { transition-delay: 0.4s; }
+
+    /* ===================== FOOTER / SOCIAL ===================== */
+    .social-btn { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: #b8ac9d; transition: border-color 0.2s, color 0.2s, background 0.2s; }
+    .social-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(224,164,59,0.08); }
+
+    /* ===================== FLOATING WHATSAPP ===================== */
+    .wa-float {
+      position: fixed; bottom: 22px; right: 22px; z-index: 900; width: 58px; height: 58px; border-radius: 50%;
+      background: #25d366; display: flex; align-items: center; justify-content: center; color: #fff;
+      box-shadow: 0 10px 30px rgba(37,211,102,0.45); transition: transform 0.2s; animation: waPulse 2.6s ease-in-out infinite;
+    }
+    .wa-float:hover { transform: scale(1.08); }
+    @keyframes waPulse { 0%,100% { box-shadow: 0 10px 30px rgba(37,211,102,0.45); } 50% { box-shadow: 0 10px 40px rgba(37,211,102,0.7); } }
+
+    /* ===================== MOBILE MENU ===================== */
+    #mobile-menu { display: none; flex-direction: column; background: rgba(11,10,9,0.98); backdrop-filter: blur(12px); padding: 1.25rem 1.5rem 1.75rem; border-top: 1px solid var(--border); gap: 0.2rem; }
+    #mobile-menu.open { display: flex; }
+    .mobile-link { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.35rem; letter-spacing: 0.06em; text-transform: uppercase; color: #cbbfb2; padding: 0.6rem 0; border-bottom: 1px solid var(--border); text-decoration: none; transition: color 0.2s; }
+    .mobile-link:hover { color: var(--accent); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: #fff; border-radius: 2px; transition: transform 0.3s, opacity 0.3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    @media (max-width: 880px) {
+      .hamburger { display: flex; }
+      .desktop-nav { display: none; }
+      .grid-2 { grid-template-columns: 1fr !important; gap: 3rem !important; }
+    }
+
+    section { scroll-margin-top: 72px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+      .hero-line > span { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav id="navbar">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 0 1.5rem;">
+    <div style="display: flex; align-items: center; justify-content: space-between; height: 72px;">
+
+      <a href="#hero" class="brand">
+        <img src="assets/logo.jpg" class="logo-invert" alt="Training Camp Pisac logo" />
+        <span class="brand-word">Training Camp<span class="sub">Pisac</span></span>
+      </a>
+
+      <div class="desktop-nav" style="display: flex; align-items: center; gap: 1.8rem;">
+        <a href="#disciplinas" class="nav-link" data-es="Disciplinas" data-en="Disciplines">Disciplinas</a>
+        <a href="#nosotros" class="nav-link" data-es="Nosotros" data-en="About">Nosotros</a>
+        <a href="#horarios" class="nav-link" data-es="Horarios" data-en="Schedule">Horarios</a>
+        <a href="#precios" class="nav-link" data-es="Planes" data-en="Plans">Planes</a>
+        <a href="#contacto" class="nav-link" data-es="Contacto" data-en="Contact">Contacto</a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button data-setlang="es" class="active">ES</button>
+          <button data-setlang="en">EN</button>
+        </div>
+        <a href="#contacto" class="btn-accent js-wa" data-wa-es="Hola Training Camp Pisac, quiero más información para entrenar." data-wa-en="Hi Training Camp Pisac, I'd like info about training." data-es="Únete" data-en="Join">Únete</a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Menú"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+
+  <div id="mobile-menu">
+    <a href="#disciplinas" class="mobile-link" data-es="Disciplinas" data-en="Disciplines">Disciplinas</a>
+    <a href="#nosotros" class="mobile-link" data-es="Nosotros" data-en="About">Nosotros</a>
+    <a href="#horarios" class="mobile-link" data-es="Horarios" data-en="Schedule">Horarios</a>
+    <a href="#precios" class="mobile-link" data-es="Planes" data-en="Plans">Planes</a>
+    <a href="#contacto" class="mobile-link" data-es="Contacto" data-en="Contact">Contacto</a>
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-top:1rem; gap:1rem;">
+      <div class="lang-toggle">
+        <button data-setlang="es" class="active">ES</button>
+        <button data-setlang="en">EN</button>
+      </div>
+      <a href="#contacto" class="btn-accent js-wa" style="flex:1; text-align:center;" data-wa-es="Hola Training Camp Pisac, quiero más información para entrenar." data-wa-en="Hi Training Camp Pisac, I'd like info about training." data-es="Únete por WhatsApp" data-en="Join via WhatsApp">Únete por WhatsApp</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section id="hero">
+  <div class="hero-photo"></div>
+  <img src="assets/logo.jpg" class="hero-watermark logo-invert" alt="" aria-hidden="true" />
+
+  <!-- Andes ridgelines -->
+  <svg class="ridge back" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,220 L0,140 L160,90 L320,150 L470,70 L640,160 L800,80 L980,150 L1150,70 L1310,140 L1440,100 L1440,220 Z" fill="#1d1916"/>
+  </svg>
+  <svg class="ridge front" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,180 L0,150 L120,110 L260,150 L420,100 L560,150 L720,90 L900,150 L1080,105 L1240,150 L1380,120 L1440,140 L1440,180 Z" fill="#100d0b"/>
+  </svg>
+
+  <div style="max-width: 1240px; margin: 0 auto; padding: 0 1.5rem; padding-top: 72px; width: 100%; position: relative; z-index: 3;">
+    <div style="max-width: 760px;">
+
+      <div class="fade-up" style="animation-delay: 0.15s; margin-bottom: 1.5rem;">
+        <span class="hero-eyebrow" data-es="Písac · Valle Sagrado · Cusco" data-en="Písac · Sacred Valley · Cusco">Písac · Valle Sagrado · Cusco</span>
+      </div>
+
+      <h1 class="hero-headline" style="margin-bottom: 1.75rem;">
+        <span class="hero-line"><span data-es="Entrena como" data-en="Train like">Entrena como</span></span>
+        <span class="hero-line"><span class="accent" data-es="un guerrero" data-en="a warrior">un guerrero</span></span>
+        <span class="hero-line"><span class="gold" data-es="en los Andes" data-en="in the Andes">en los Andes</span></span>
+      </h1>
+
+      <p class="fade-up" style="animation-delay: 1s; font-size: 1.08rem; color: #b0a496; line-height: 1.7; max-width: 540px; margin-bottom: 2.4rem;"
+         data-es="Muay Thai, Boxeo, Kickboxing, MMA y gimnasio funcional en el corazón del Valle Sagrado. Para todos los niveles — desde principiantes y niños hasta competidores. Fundado por Omar Rondón."
+         data-en="Muay Thai, Boxing, Kickboxing, MMA and functional fitness in the heart of the Sacred Valley. All levels welcome — from beginners and kids to competitors. Founded by Omar Rondón.">
+        Muay Thai, Boxeo, Kickboxing, MMA y gimnasio funcional en el corazón del Valle Sagrado. Para todos los niveles — desde principiantes y niños hasta competidores. Fundado por Omar Rondón.
+      </p>
+
+      <div class="fade-up" style="animation-delay: 1.15s; display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.6rem;">
+        <a href="#contacto" class="btn-accent js-wa" style="padding: 0.9rem 2rem; font-size: 1.05rem;"
+           data-wa-es="Hola, quiero probar una clase gratis en Training Camp Pisac." data-wa-en="Hi, I'd like to try a free class at Training Camp Pisac."
+           data-es="Prueba una clase gratis" data-en="Try a free class">Prueba una clase gratis</a>
+        <a href="#disciplinas" class="btn-outline" style="padding: 0.9rem 2rem; font-size: 1.05rem;" data-es="Ver disciplinas" data-en="View disciplines">Ver disciplinas</a>
+      </div>
+
+      <div class="hero-stats fade-up" style="animation-delay: 1.3s;">
+        <div>
+          <div class="hero-stat-num">4+</div>
+          <div class="hero-stat-label" data-es="Disciplinas" data-en="Disciplines">Disciplinas</div>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div>
+          <div class="hero-stat-num">2.972 m</div>
+          <div class="hero-stat-label" data-es="Altitud · Entrenamiento" data-en="Altitude training">Altitud · Entrenamiento</div>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div>
+          <div class="hero-stat-num" data-es="Todos" data-en="All">Todos</div>
+          <div class="hero-stat-label" data-es="Niveles & edades" data-en="Levels & ages">Niveles & edades</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DISCIPLINES ===================== -->
+<section id="disciplinas" style="padding: 7rem 1.5rem; background: var(--bg);">
+  <div style="max-width: 1240px; margin: 0 auto;">
+
+    <div style="text-align: center; margin-bottom: 4rem;">
+      <div class="section-label reveal" style="margin-bottom: 1rem;" data-es="Lo que entrenamos" data-en="What we train">Lo que entrenamos</div>
+      <h2 class="section-heading reveal delay-100" style="font-size: clamp(2.6rem, 6vw, 4.8rem); margin-bottom: 1rem;">
+        <span data-es="Disciplinas de" data-en="Disciplines built for">Disciplinas de</span> <span class="accent" data-es="combate" data-en="combat">combate</span>
+      </h2>
+      <p class="reveal delay-200" style="color: var(--muted); max-width: 540px; margin: 0 auto; font-size: 1rem; line-height: 1.7;"
+         data-es="Técnica real, acondicionamiento duro y disciplina. Cada disciplina tiene clases para principiantes y avanzados."
+         data-en="Real technique, hard conditioning and discipline. Every discipline has classes for beginners and advanced students.">
+        Técnica real, acondicionamiento duro y disciplina. Cada disciplina tiene clases para principiantes y avanzados.
+      </p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem;">
+
+      <!-- Muay Thai -->
+      <div class="disc-card reveal delay-100">
+        <span class="disc-tag" data-es="Estrella" data-en="Signature">Estrella</span>
+        <div class="disc-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5a3.5 3.5 0 0 1 3.5-3.5h1a3 3 0 0 1 3 3v2"/><path d="M8 12V8.5A1.5 1.5 0 0 1 9.5 7h0A1.5 1.5 0 0 1 11 8.5V11"/><path d="M11 11V9.5A1.5 1.5 0 0 1 12.5 8h0A1.5 1.5 0 0 1 14 9.5V12"/><path d="M14 12v-1a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6v-2a1.5 1.5 0 0 1 3 0"/></svg>
+        </div>
+        <h3 style="font-family:'Barlow Condensed'; font-weight:800; font-size:1.7rem; text-transform:uppercase; letter-spacing:0.03em; margin-bottom:0.6rem;">Muay Thai</h3>
+        <p style="color:#9a8f82; font-size:0.94rem; line-height:1.7; margin-bottom:1.4rem;"
+           data-es="El arte de las ocho extremidades: puños, codos, rodillas y patadas. Técnica, clinch y trabajo de pads."
+           data-en="The art of eight limbs: fists, elbows, knees and shins. Technique, clinch and pad work.">
+          El arte de las ocho extremidades: puños, codos, rodillas y patadas. Técnica, clinch y trabajo de pads.
+        </p>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:0.55rem;">
+          <li class="disc-feature" data-es="Técnica & combinaciones" data-en="Technique & combinations">Técnica & combinaciones</li>
+          <li class="disc-feature" data-es="Trabajo de pads y saco" data-en="Pads & bag work">Trabajo de pads y saco</li>
+          <li class="disc-feature" data-es="Sparring controlado" data-en="Controlled sparring">Sparring controlado</li>
+        </ul>
+      </div>
+
+      <!-- Boxing & Kickboxing -->
+      <div class="disc-card reveal delay-200">
+        <div class="disc-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a2 2 0 0 0-2 2v5a4 4 0 0 0 4 4h4"/><path d="M10 4h6a2 2 0 0 1 2 2v3a3 3 0 0 1-3 3h-5"/><path d="M8 15v3a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-3"/></svg>
+        </div>
+        <h3 style="font-family:'Barlow Condensed'; font-weight:800; font-size:1.7rem; text-transform:uppercase; letter-spacing:0.03em; margin-bottom:0.6rem;" data-es="Boxeo & Kickboxing" data-en="Boxing & Kickboxing">Boxeo & Kickboxing</h3>
+        <p style="color:#9a8f82; font-size:0.94rem; line-height:1.7; margin-bottom:1.4rem;"
+           data-es="Manos rápidas, juego de piernas y cardio explosivo. Del jab al cross hasta combinaciones con patadas."
+           data-en="Fast hands, footwork and explosive cardio. From the jab and cross to full kicking combinations.">
+          Manos rápidas, juego de piernas y cardio explosivo. Del jab al cross hasta combinaciones con patadas.
+        </p>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:0.55rem;">
+          <li class="disc-feature" data-es="Fundamentos y guardia" data-en="Fundamentals & guard">Fundamentos y guardia</li>
+          <li class="disc-feature" data-es="Cardio boxing" data-en="Cardio boxing">Cardio boxing</li>
+          <li class="disc-feature" data-es="Combinaciones de patadas" data-en="Kick combinations">Combinaciones de patadas</li>
+        </ul>
+      </div>
+
+      <!-- MMA / Grappling -->
+      <div class="disc-card reveal delay-300">
+        <div class="disc-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v5l-3 4"/><path d="M12 12l3 4"/><path d="M7 10l5 1 5-1"/></svg>
+        </div>
+        <h3 style="font-family:'Barlow Condensed'; font-weight:800; font-size:1.7rem; text-transform:uppercase; letter-spacing:0.03em; margin-bottom:0.6rem;" data-es="MMA & Grappling" data-en="MMA & Grappling">MMA & Grappling</h3>
+        <p style="color:#9a8f82; font-size:0.94rem; line-height:1.7; margin-bottom:1.4rem;"
+           data-es="Artes marciales mixtas: combina golpeo, derribos y lucha en el suelo. Control, sumisiones y estrategia."
+           data-en="Mixed martial arts: striking, takedowns and ground work combined. Control, submissions and strategy.">
+          Artes marciales mixtas: combina golpeo, derribos y lucha en el suelo. Control, sumisiones y estrategia.
+        </p>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:0.55rem;">
+          <li class="disc-feature" data-es="Derribos y control" data-en="Takedowns & control">Derribos y control</li>
+          <li class="disc-feature" data-es="Lucha en el suelo" data-en="Ground game">Lucha en el suelo</li>
+          <li class="disc-feature" data-es="Sumisiones" data-en="Submissions">Sumisiones</li>
+        </ul>
+      </div>
+
+      <!-- Functional gym + kids/beginners -->
+      <div class="disc-card reveal delay-400">
+        <span class="disc-tag" data-es="Niños & principiantes" data-en="Kids & beginners">Niños & principiantes</span>
+        <div class="disc-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M4 9v6"/><path d="M20 9v6"/><path d="M7 9v6"/><path d="M17 9v6"/><path d="M7 12h10"/></svg>
+        </div>
+        <h3 style="font-family:'Barlow Condensed'; font-weight:800; font-size:1.7rem; text-transform:uppercase; letter-spacing:0.03em; margin-bottom:0.6rem;" data-es="Gimnasio Funcional" data-en="Functional Gym">Gimnasio Funcional</h3>
+        <p style="color:#9a8f82; font-size:0.94rem; line-height:1.7; margin-bottom:1.4rem;"
+           data-es="Fuerza, acondicionamiento y movilidad para potenciar tu combate o tu salud. Clases para niños y principiantes."
+           data-en="Strength, conditioning and mobility to power your fighting or your health. Classes for kids and beginners.">
+          Fuerza, acondicionamiento y movilidad para potenciar tu combate o tu salud. Clases para niños y principiantes.
+        </p>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:0.55rem;">
+          <li class="disc-feature" data-es="Fuerza & acondicionamiento" data-en="Strength & conditioning">Fuerza & acondicionamiento</li>
+          <li class="disc-feature" data-es="Clases para niños" data-en="Kids classes">Clases para niños</li>
+          <li class="disc-feature" data-es="Iniciación para principiantes" data-en="Beginner-friendly intro">Iniciación para principiantes</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="nosotros" style="padding: 7rem 1.5rem; background: var(--surface);">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div class="grid-2" style="display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 5rem; align-items: center;">
+
+      <!-- Logo / visual -->
+      <div class="reveal-left">
+        <div style="position: relative; aspect-ratio: 1; max-width: 420px; margin: 0 auto; background: radial-gradient(circle at 50% 40%, rgba(214,69,43,0.12), transparent 60%); border: 1px solid var(--border); border-radius: 14px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+          <img src="assets/logo.jpg" class="logo-invert" alt="Training Camp Pisac" style="width: 78%;" />
+          <div style="position:absolute; top:-1px; left:-1px; width:48px; height:48px; border-top:3px solid var(--gold); border-left:3px solid var(--gold); border-top-left-radius:14px;"></div>
+          <div style="position:absolute; bottom:-1px; right:-1px; width:48px; height:48px; border-bottom:3px solid var(--accent); border-right:3px solid var(--accent); border-bottom-right-radius:14px;"></div>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="reveal-right">
+        <div class="section-label" style="margin-bottom: 1rem;" data-es="El campamento" data-en="The camp">El campamento</div>
+        <h2 class="section-heading" style="font-size: clamp(2.4rem, 5vw, 4.2rem); margin-bottom: 0.5rem;">
+          <span data-es="Forjado en el" data-en="Forged in the">Forjado en el</span> <span class="gold" data-es="Valle Sagrado" data-en="Sacred Valley">Valle Sagrado</span>
+        </h2>
+        <div class="accent-divider" style="margin-bottom: 1.75rem;"></div>
+
+        <p style="color:#b0a496; line-height:1.8; margin-bottom:1.2rem; font-size:0.97rem;"
+           data-es="Training Camp Pisac nació para llevar las artes marciales de alto nivel a los Andes. Aquí, a casi 3.000 metros sobre el nivel del mar, el aire es más exigente — y eso forja peleadores más fuertes."
+           data-en="Training Camp Pisac was born to bring high-level martial arts to the Andes. Here, at nearly 3,000 metres above sea level, the air is more demanding — and that forges stronger fighters.">
+          Training Camp Pisac nació para llevar las artes marciales de alto nivel a los Andes. Aquí, a casi 3.000 metros sobre el nivel del mar, el aire es más exigente — y eso forja peleadores más fuertes.
+        </p>
+        <p style="color:#b0a496; line-height:1.8; margin-bottom:2.2rem; font-size:0.97rem;"
+           data-es="Fundado por Omar Rondón, el camp combina técnica de combate, acondicionamiento real y una comunidad que entrena con respeto. Recibimos a vecinos de Písac y Cusco, niños, principiantes, competidores y viajeros de paso por el Valle Sagrado."
+           data-en="Founded by Omar Rondón, the camp combines fighting technique, real conditioning and a community that trains with respect. We welcome locals from Písac and Cusco, kids, beginners, competitors and travellers passing through the Sacred Valley.">
+          Fundado por Omar Rondón, el camp combina técnica de combate, acondicionamiento real y una comunidad que entrena con respeto. Recibimos a vecinos de Písac y Cusco, niños, principiantes, competidores y viajeros de paso por el Valle Sagrado.
+        </p>
+        <!-- TODO: Omar — añade aquí tu biografía real, años de experiencia, títulos y certificaciones. -->
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+          <div style="background: var(--surface2); border:1px solid var(--border); border-left:3px solid var(--accent); padding:1.2rem 1rem; border-radius:5px; text-align:center;">
+            <div style="font-family:'Barlow Condensed'; font-weight:900; font-size:2.4rem; line-height:1; color:var(--gold);" data-counter="2972">0</div>
+            <div style="font-size:0.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; margin-top:0.3rem;" data-es="m de altitud" data-en="m altitude">m de altitud</div>
+          </div>
+          <div style="background: var(--surface2); border:1px solid var(--border); border-left:3px solid var(--accent); padding:1.2rem 1rem; border-radius:5px; text-align:center;">
+            <div style="font-family:'Barlow Condensed'; font-weight:900; font-size:2.4rem; line-height:1; color:var(--gold);" data-counter="4">0</div>
+            <div style="font-size:0.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; margin-top:0.3rem;" data-es="disciplinas" data-en="disciplines">disciplinas</div>
+          </div>
+          <div style="background: var(--surface2); border:1px solid var(--border); border-left:3px solid var(--accent); padding:1.2rem 1rem; border-radius:5px; text-align:center;">
+            <div style="font-family:'Barlow Condensed'; font-weight:900; font-size:2.4rem; line-height:1; color:var(--gold);" data-counter="100" data-suffix="%">0</div>
+            <div style="font-size:0.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; margin-top:0.3rem;" data-es="todos los niveles" data-en="all levels">todos los niveles</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WHY / EXPERIENCE ===================== -->
+<section style="padding: 7rem 1.5rem; background: var(--bg);">
+  <div style="max-width: 1240px; margin: 0 auto;">
+    <div style="text-align:center; margin-bottom: 4rem;">
+      <div class="section-label reveal" style="margin-bottom: 1rem;" data-es="Por qué aquí" data-en="Why train here">Por qué aquí</div>
+      <h2 class="section-heading reveal delay-100" style="font-size: clamp(2.4rem, 5.5vw, 4.4rem);">
+        <span data-es="Más que un" data-en="More than a">Más que un</span> <span class="accent" data-es="gimnasio" data-en="gym">gimnasio</span>
+      </h2>
+    </div>
+
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap:1.5rem;">
+      <div class="why-card reveal delay-100">
+        <div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg></div>
+        <h3 style="font-family:'Barlow Condensed'; font-weight:800; font-size:1.4rem; text-transform:uppercase; margin-bottom:0.5rem;" data-es="Entrenamiento en altura" data-en="Altitude training">Entrenamiento en altura</h3>
+        <p style="color:#9a8f82; font-size:0.92rem; line-height:1.7;" data-es="A 2.972 m, tu cuerpo trabaja más. Mejor resistencia, más pulmón, más fuerza." data-en="At 2,972 m your body works harder. Better stamina, bigger lungs, more strength.">A 2.972 m, tu cuerpo trabaja más. Mejor resistencia, más pulmón, más fuerza.</p>
+      </div>
+      <div class="why-card reveal delay-200">
+        <div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3 style="font-family:'Barlow Condensed'; font-weight:800; font-size:1.4rem; text-transform:uppercase; margin-bottom:0.5rem;" data-es="Todos los niveles" data-en="Every level">Todos los niveles</h3>
+        <p style="color:#9a8f82; font-size:0.92rem; line-height:1.7;" data-es="Desde tu primera clase hasta el ring. Niños, principiantes y competidores, todos bienvenidos." data-en="From your first class to the ring. Kids, beginners and competitors all welcome.">Desde tu primera clase hasta el ring. Niños, principiantes y competidores, todos bienvenidos.</p>
+      </div>
+      <div class="why-card reveal delay-300">
+        <div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-4z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3 style="font-family:'Barlow Condensed'; font-weight:800; font-size:1.4rem; text-transform:uppercase; margin-bottom:0.5rem;" data-es="Técnica con respeto" data-en="Technique with respect">Técnica con respeto</h3>
+        <p style="color:#9a8f82; font-size:0.92rem; line-height:1.7;" data-es="Coaching cercano y disciplina marcial. Aprendes seguro, mejoras rápido y entrenas en comunidad." data-en="Hands-on coaching and martial discipline. Learn safely, improve fast, train as a community.">Coaching cercano y disciplina marcial. Aprendes seguro, mejoras rápido y entrenas en comunidad.</p>
+      </div>
+      <div class="why-card reveal delay-400">
+        <div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <h3 style="font-family:'Barlow Condensed'; font-weight:800; font-size:1.4rem; text-transform:uppercase; margin-bottom:0.5rem;" data-es="Viajeros bienvenidos" data-en="Travellers welcome">Viajeros bienvenidos</h3>
+        <p style="color:#9a8f82; font-size:0.92rem; line-height:1.7;" data-es="¿De paso por el Valle Sagrado? Ofrecemos pases por día y por semana. Entrena mientras viajas." data-en="Passing through the Sacred Valley? We offer day and weekly passes. Train while you travel.">¿De paso por el Valle Sagrado? Ofrecemos pases por día y por semana. Entrena mientras viajas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SCHEDULE ===================== -->
+<section id="horarios" style="padding: 7rem 1.5rem; background: var(--surface);">
+  <div style="max-width: 1000px; margin: 0 auto;">
+    <div style="text-align:center; margin-bottom: 3.5rem;">
+      <div class="section-label reveal" style="margin-bottom: 1rem;" data-es="Horarios" data-en="Schedule">Horarios</div>
+      <h2 class="section-heading reveal delay-100" style="font-size: clamp(2.4rem, 5.5vw, 4.4rem); margin-bottom: 1rem;">
+        <span data-es="Horario" data-en="Weekly">Horario</span> <span class="accent" data-es="semanal" data-en="schedule">semanal</span>
+      </h2>
+      <p class="reveal delay-200" style="color:var(--muted); font-size:0.95rem;" data-es="Horario referencial — confirma tu clase por WhatsApp." data-en="Reference schedule — confirm your class via WhatsApp.">Horario referencial — confirma tu clase por WhatsApp.</p>
+    </div>
+
+    <!-- TODO: Omar — ajusta días, horas y clases reales del camp. -->
+    <div class="sched-card reveal delay-100">
+      <div class="sched-day">
+        <div class="sched-dayname" data-es="Lunes" data-en="Monday">Lunes</div>
+        <div class="sched-slots">
+          <div class="sched-slot"><span class="t">07:00</span><span class="c">Muay Thai</span></div>
+          <div class="sched-slot"><span class="t">18:00</span><span class="c">Boxeo</span></div>
+          <div class="sched-slot"><span class="t">19:30</span><span class="c">MMA</span></div>
+        </div>
+      </div>
+      <div class="sched-day">
+        <div class="sched-dayname" data-es="Martes" data-en="Tuesday">Martes</div>
+        <div class="sched-slots">
+          <div class="sched-slot"><span class="t">07:00</span><span class="c" data-es="Funcional" data-en="Functional">Funcional</span></div>
+          <div class="sched-slot"><span class="t">17:00</span><span class="c" data-es="Niños" data-en="Kids">Niños</span></div>
+          <div class="sched-slot"><span class="t">18:00</span><span class="c">Kickboxing</span></div>
+        </div>
+      </div>
+      <div class="sched-day">
+        <div class="sched-dayname" data-es="Miércoles" data-en="Wednesday">Miércoles</div>
+        <div class="sched-slots">
+          <div class="sched-slot"><span class="t">07:00</span><span class="c">Muay Thai</span></div>
+          <div class="sched-slot"><span class="t">18:00</span><span class="c">Boxeo</span></div>
+          <div class="sched-slot"><span class="t">19:30</span><span class="c">MMA</span></div>
+        </div>
+      </div>
+      <div class="sched-day">
+        <div class="sched-dayname" data-es="Jueves" data-en="Thursday">Jueves</div>
+        <div class="sched-slots">
+          <div class="sched-slot"><span class="t">07:00</span><span class="c" data-es="Funcional" data-en="Functional">Funcional</span></div>
+          <div class="sched-slot"><span class="t">17:00</span><span class="c" data-es="Niños" data-en="Kids">Niños</span></div>
+          <div class="sched-slot"><span class="t">18:00</span><span class="c">Kickboxing</span></div>
+        </div>
+      </div>
+      <div class="sched-day">
+        <div class="sched-dayname" data-es="Viernes" data-en="Friday">Viernes</div>
+        <div class="sched-slots">
+          <div class="sched-slot"><span class="t">07:00</span><span class="c">Muay Thai</span></div>
+          <div class="sched-slot"><span class="t">18:00</span><span class="c" data-es="Sparring" data-en="Sparring">Sparring</span></div>
+        </div>
+      </div>
+      <div class="sched-day">
+        <div class="sched-dayname" data-es="Sábado" data-en="Saturday">Sábado</div>
+        <div class="sched-slots">
+          <div class="sched-slot"><span class="t">09:00</span><span class="c" data-es="Open mat / Todos" data-en="Open mat / All">Open mat / Todos</span></div>
+          <div class="sched-slot"><span class="t">11:00</span><span class="c" data-es="Niños" data-en="Kids">Niños</span></div>
+        </div>
+      </div>
+      <div class="sched-day">
+        <div class="sched-dayname" data-es="Domingo" data-en="Sunday">Domingo</div>
+        <div class="sched-slots">
+          <div class="sched-slot rest"><span class="t" data-es="Descanso" data-en="Rest day">Descanso</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRICING ===================== -->
+<section id="precios" style="padding: 7rem 1.5rem; background: var(--bg);">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <div style="text-align:center; margin-bottom: 4.5rem;">
+      <div class="section-label reveal" style="margin-bottom: 1rem;" data-es="Planes" data-en="Plans">Planes</div>
+      <h2 class="section-heading reveal delay-100" style="font-size: clamp(2.4rem, 5.5vw, 4.4rem); margin-bottom: 1rem;">
+        <span data-es="Únete al" data-en="Join the">Únete al</span> <span class="accent">camp</span>
+      </h2>
+      <p class="reveal delay-200" style="color:var(--muted); max-width:480px; margin:0 auto; font-size:1rem; line-height:1.7;" data-es="Precios referenciales en soles. Escríbenos por WhatsApp para planes, promociones y pases familiares." data-en="Reference prices in soles. Message us on WhatsApp for plans, promos and family passes.">Precios referenciales en soles. Escríbenos por WhatsApp para planes, promociones y pases familiares.</p>
+    </div>
+
+    <!-- TODO: Omar — confirma precios reales y nombres de los planes. -->
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(270px,1fr)); gap:1.5rem; align-items:start;">
+
+      <div class="price-card reveal delay-100">
+        <div style="font-family:'Barlow Condensed'; font-weight:700; font-size:0.78rem; letter-spacing:0.24em; text-transform:uppercase; color:var(--muted); margin-bottom:0.75rem;" data-es="Pase del día" data-en="Day pass">Pase del día</div>
+        <div class="price-amount" style="margin-bottom:0.25rem;">S/ 20<span style="font-size:1.1rem; color:var(--muted); font-weight:400;">/<span data-es="día" data-en="day">día</span></span></div>
+        <div style="font-size:0.85rem; color:var(--muted); margin-bottom:1.75rem;" data-es="Ideal para viajeros" data-en="Great for travellers">Ideal para viajeros</div>
+        <div class="accent-divider" style="margin-bottom:1.75rem;"></div>
+        <div style="display:flex; flex-direction:column; gap:0.1rem; margin-bottom:2.2rem;">
+          <div class="price-feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-es="Una clase de cualquier disciplina" data-en="One class, any discipline">Una clase de cualquier disciplina</span></div>
+          <div class="price-feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-es="Sin compromiso" data-en="No commitment">Sin compromiso</span></div>
+          <div class="price-feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-es="Equipo básico incluido" data-en="Basic gear included">Equipo básico incluido</span></div>
+        </div>
+        <a href="#contacto" class="btn-outline js-wa" style="width:100%;" data-wa-es="Hola, quiero un pase del día en Training Camp Pisac." data-wa-en="Hi, I'd like a day pass at Training Camp Pisac." data-es="Reservar" data-en="Book">Reservar</a>
+      </div>
+
+      <div class="price-card featured reveal delay-200">
+        <div class="price-badge" data-es="Más popular" data-en="Most popular">Más popular</div>
+        <div style="font-family:'Barlow Condensed'; font-weight:700; font-size:0.78rem; letter-spacing:0.24em; text-transform:uppercase; color:var(--accent); margin-bottom:0.75rem;" data-es="Mensual · 1 disciplina" data-en="Monthly · 1 discipline">Mensual · 1 disciplina</div>
+        <div class="price-amount" style="margin-bottom:0.25rem; color:var(--accent);">S/ 120<span style="font-size:1.1rem; color:var(--muted); font-weight:400;">/<span data-es="mes" data-en="mo">mes</span></span></div>
+        <div style="font-size:0.85rem; color:var(--muted); margin-bottom:1.75rem;" data-es="Entrena 4–5 veces por semana" data-en="Train 4–5 times a week">Entrena 4–5 veces por semana</div>
+        <div class="accent-divider" style="margin-bottom:1.75rem;"></div>
+        <div style="display:flex; flex-direction:column; gap:0.1rem; margin-bottom:2.2rem;">
+          <div class="price-feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-es="Clases ilimitadas de 1 disciplina" data-en="Unlimited classes, 1 discipline">Clases ilimitadas de 1 disciplina</span></div>
+          <div class="price-feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-es="Acceso al gimnasio funcional" data-en="Functional gym access">Acceso al gimnasio funcional</span></div>
+          <div class="price-feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-es="Seguimiento del coach" data-en="Coach follow-up">Seguimiento del coach</span></div>
+          <div class="price-feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-es="Primera clase gratis" data-en="First class free">Primera clase gratis</span></div>
+        </div>
+        <a href="#contacto" class="btn-accent js-wa" style="width:100%;" data-wa-es="Hola, quiero el plan mensual de 1 disciplina en Training Camp Pisac." data-wa-en="Hi, I'd like the monthly 1-discipline plan at Training Camp Pisac." data-es="Empezar ahora" data-en="Get started">Empezar ahora</a>
+      </div>
+
+      <div class="price-card reveal delay-300">
+        <div style="font-family:'Barlow Condensed'; font-weight:700; font-size:0.78rem; letter-spacing:0.24em; text-transform:uppercase; color:var(--muted); margin-bottom:0.75rem;" data-es="Full Camp" data-en="Full Camp">Full Camp</div>
+        <div class="price-amount" style="margin-bottom:0.25rem;">S/ 180<span style="font-size:1.1rem; color:var(--muted); font-weight:400;">/<span data-es="mes" data-en="mo">mes</span></span></div>
+        <div style="font-size:0.85rem; color:var(--muted); margin-bottom:1.75rem;" data-es="Todas las disciplinas" data-en="All disciplines">Todas las disciplinas</div>
+        <div class="accent-divider" style="margin-bottom:1.75rem;"></div>
+        <div style="display:flex; flex-direction:column; gap:0.1rem; margin-bottom:2.2rem;">
+          <div class="price-feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-es="Acceso ilimitado a todo" data-en="Unlimited access to everything">Acceso ilimitado a todo</span></div>
+          <div class="price-feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-es="Muay Thai · Boxeo · MMA · Funcional" data-en="Muay Thai · Boxing · MMA · Functional">Muay Thai · Boxeo · MMA · Funcional</span></div>
+          <div class="price-feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-es="Sparring y clínicas" data-en="Sparring & clinics">Sparring y clínicas</span></div>
+          <div class="price-feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-es="Plan de acondicionamiento" data-en="Conditioning plan">Plan de acondicionamiento</span></div>
+        </div>
+        <a href="#contacto" class="btn-outline js-wa" style="width:100%;" data-wa-es="Hola, quiero el plan Full Camp en Training Camp Pisac." data-wa-en="Hi, I'd like the Full Camp plan at Training Camp Pisac." data-es="Quiero todo" data-en="I want it all">Quiero todo</a>
+      </div>
+
+    </div>
+
+    <p class="reveal" style="text-align:center; margin-top:2.5rem; font-size:0.85rem; color:var(--muted-dark);" data-es="Descuentos para estudiantes, familias y planes trimestrales. Pregunta por WhatsApp." data-en="Discounts for students, families and quarterly plans. Ask on WhatsApp.">Descuentos para estudiantes, familias y planes trimestrales. Pregunta por WhatsApp.</p>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section id="faq" style="padding: 7rem 1.5rem; background: var(--surface);">
+  <div style="max-width: 800px; margin: 0 auto;">
+    <div style="text-align:center; margin-bottom: 4rem;">
+      <div class="section-label reveal" style="margin-bottom:1rem;" data-es="Preguntas frecuentes" data-en="FAQ">Preguntas frecuentes</div>
+      <h2 class="section-heading reveal delay-100" style="font-size: clamp(2.3rem, 5vw, 4.2rem);">
+        <span data-es="Antes de tu" data-en="Before your">Antes de tu</span> <span class="accent" data-es="primera clase" data-en="first class">primera clase</span>
+      </h2>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:0.75rem;">
+      <div class="faq-item reveal delay-100" id="faq-1">
+        <button class="faq-q" onclick="toggleFaq('faq-1')">
+          <span data-es="¿Necesito experiencia previa?" data-en="Do I need any experience?">¿Necesito experiencia previa?</span>
+          <div class="faq-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </button>
+        <div class="faq-a" id="faq-1-answer"><div class="faq-a-inner" data-es="Para nada. Recibimos a personas de cero experiencia todos los días. Empezarás con los fundamentos a un ritmo seguro y avanzarás a tu propio paso. Solo trae ganas de aprender." data-en="Not at all. We welcome complete beginners every day. You'll start with the fundamentals at a safe pace and progress on your own terms. Just bring the will to learn.">Para nada. Recibimos a personas de cero experiencia todos los días. Empezarás con los fundamentos a un ritmo seguro y avanzarás a tu propio paso. Solo trae ganas de aprender.</div></div>
+      </div>
+      <div class="faq-item reveal delay-200" id="faq-2">
+        <button class="faq-q" onclick="toggleFaq('faq-2')">
+          <span data-es="¿Qué llevo a entrenar?" data-en="What should I bring?">¿Qué llevo a entrenar?</span>
+          <div class="faq-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </button>
+        <div class="faq-a" id="faq-2-answer"><div class="faq-a-inner" data-es="Ropa deportiva cómoda, una botella de agua y muchas ganas. Tenemos equipo básico para préstamo en tu primera clase; más adelante te recomendaremos guantes y vendas propios." data-en="Comfortable sportswear, a water bottle and plenty of energy. We have basic gear to lend for your first class; later we'll recommend getting your own gloves and wraps.">Ropa deportiva cómoda, una botella de agua y muchas ganas. Tenemos equipo básico para préstamo en tu primera clase; más adelante te recomendaremos guantes y vendas propios.</div></div>
+      </div>
+      <div class="faq-item reveal delay-300" id="faq-3">
+        <button class="faq-q" onclick="toggleFaq('faq-3')">
+          <span data-es="¿Tienen clases para niños?" data-en="Do you have kids classes?">¿Tienen clases para niños?</span>
+          <div class="faq-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </button>
+        <div class="faq-a" id="faq-3-answer"><div class="faq-a-inner" data-es="Sí. Tenemos clases dedicadas para niños donde aprenden disciplina, coordinación y defensa personal en un ambiente seguro y divertido. Escríbenos por WhatsApp para conocer horarios y edades." data-en="Yes. We run dedicated kids classes where children learn discipline, coordination and self-defence in a safe, fun environment. Message us on WhatsApp for ages and times.">Sí. Tenemos clases dedicadas para niños donde aprenden disciplina, coordinación y defensa personal en un ambiente seguro y divertido. Escríbenos por WhatsApp para conocer horarios y edades.</div></div>
+      </div>
+      <div class="faq-item reveal delay-400" id="faq-4">
+        <button class="faq-q" onclick="toggleFaq('faq-4')">
+          <span data-es="Estoy de viaje por el Valle Sagrado, ¿puedo entrenar?" data-en="I'm travelling the Sacred Valley — can I train?">Estoy de viaje por el Valle Sagrado, ¿puedo entrenar?</span>
+          <div class="faq-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </button>
+        <div class="faq-a" id="faq-4-answer"><div class="faq-a-inner" data-es="¡Claro! Muchos viajeros entrenan con nosotros mientras recorren Písac y Cusco. Ofrecemos pases por día y por semana — solo recuerda que estamos a casi 3.000 m, así que tómate los primeros días con calma para aclimatarte." data-en="Absolutely! Many travellers train with us while exploring Písac and Cusco. We offer day and weekly passes — just remember we're at nearly 3,000 m, so take your first days easy to acclimatise.">¡Claro! Muchos viajeros entrenan con nosotros mientras recorren Písac y Cusco. Ofrecemos pases por día y por semana — solo recuerda que estamos a casi 3.000 m, así que tómate los primeros días con calma para aclimatarte.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contacto" style="padding: 7rem 1.5rem; background: var(--bg);">
+  <div style="max-width: 1150px; margin: 0 auto;">
+    <div class="grid-2" style="display:grid; grid-template-columns: 1fr 1fr; gap:4rem; align-items:start;">
+
+      <!-- Left -->
+      <div class="reveal-left">
+        <div class="section-label" style="margin-bottom:1rem;" data-es="Contacto" data-en="Contact">Contacto</div>
+        <h2 class="section-heading" style="font-size: clamp(2.4rem, 5vw, 4.2rem); margin-bottom:1rem;">
+          <span data-es="Da el" data-en="Take the">Da el</span> <span class="accent" data-es="primer golpe" data-en="first shot">primer golpe</span>
+        </h2>
+        <div class="accent-divider" style="margin-bottom:1.75rem;"></div>
+        <p style="color:#b0a496; line-height:1.8; margin-bottom:2.2rem; font-size:0.96rem;" data-es="Escríbenos por WhatsApp y te respondemos rápido. Tu primera clase es gratis — ven, prueba y siente el camp." data-en="Message us on WhatsApp and we'll reply fast. Your first class is free — come, try it and feel the camp.">Escríbenos por WhatsApp y te respondemos rápido. Tu primera clase es gratis — ven, prueba y siente el camp.</p>
+
+        <div style="display:flex; flex-direction:column; gap:1.1rem; margin-bottom:2rem;">
+          <a href="#" class="js-wa" style="display:flex; align-items:center; gap:1rem; text-decoration:none;" data-wa-es="Hola Training Camp Pisac, quiero entrenar. ¿Me dan más info?" data-wa-en="Hi Training Camp Pisac, I'd like to train. Can you send me info?">
+            <div style="width:46px; height:46px; border-radius:8px; background:rgba(37,211,102,0.14); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#25d366"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.519z"/></svg></div>
+            <div><div style="font-family:'Barlow Condensed'; font-weight:700; font-size:1rem; letter-spacing:0.04em;">WhatsApp</div><div style="font-size:0.85rem; color:var(--muted);" data-es="Toca para escribirnos" data-en="Tap to message us">Toca para escribirnos</div></div>
+          </a>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <div style="width:46px; height:46px; border-radius:8px; background:rgba(214,69,43,0.12); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><div style="font-family:'Barlow Condensed'; font-weight:700; font-size:1rem; letter-spacing:0.04em;" data-es="Ubicación" data-en="Location">Ubicación</div><div style="font-size:0.85rem; color:var(--muted);">Písac, Valle Sagrado · Cusco, Perú</div></div>
+          </div>
+          <a href="https://www.instagram.com/trainingscamp_pisac/" target="_blank" rel="noopener" style="display:flex; align-items:center; gap:1rem; text-decoration:none;">
+            <div style="width:46px; height:46px; border-radius:8px; background:rgba(224,164,59,0.12); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+            <div><div style="font-family:'Barlow Condensed'; font-weight:700; font-size:1rem; letter-spacing:0.04em;">Instagram</div><div style="font-size:0.85rem; color:var(--muted);">@trainingscamp_pisac</div></div>
+          </a>
+        </div>
+
+        <!-- Map -->
+        <div style="border:1px solid var(--border); border-radius:8px; overflow:hidden;">
+          <iframe title="Mapa Písac" src="https://www.google.com/maps?q=Pisac,Cusco,Peru&z=13&output=embed" width="100%" height="220" style="border:0; display:block; filter: grayscale(0.3) contrast(1.05);" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+
+      <!-- Right: form (composes a WhatsApp message) -->
+      <div class="reveal-right">
+        <form id="contact-form" onsubmit="handleSubmit(event)" style="display:flex; flex-direction:column; gap:1.2rem;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.2rem;">
+            <div class="form-group">
+              <label class="form-label" for="name" data-es="Nombre" data-en="Name">Nombre</label>
+              <input class="form-input" type="text" id="name" name="name" required data-es-ph="Tu nombre" data-en-ph="Your name" placeholder="Tu nombre" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="phone" data-es="Teléfono" data-en="Phone">Teléfono</label>
+              <input class="form-input" type="tel" id="phone" name="phone" data-es-ph="+51 9..." data-en-ph="+51 9..." placeholder="+51 9..." />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="goal" data-es="¿Qué quieres entrenar?" data-en="What do you want to train?">¿Qué quieres entrenar?</label>
+            <select class="form-input" id="goal" name="goal" required>
+              <option value="" disabled selected data-es="Elige una opción..." data-en="Choose an option...">Elige una opción...</option>
+              <option value="Muay Thai">Muay Thai</option>
+              <option value="Boxeo / Kickboxing" data-es="Boxeo / Kickboxing" data-en="Boxing / Kickboxing">Boxeo / Kickboxing</option>
+              <option value="MMA / Grappling">MMA / Grappling</option>
+              <option value="Funcional" data-es="Gimnasio funcional" data-en="Functional gym">Gimnasio funcional</option>
+              <option value="Niños" data-es="Clases para niños" data-en="Kids classes">Clases para niños</option>
+              <option value="No estoy seguro" data-es="No estoy seguro aún" data-en="Not sure yet">No estoy seguro aún</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="message" data-es="Mensaje" data-en="Message">Mensaje</label>
+            <textarea class="form-input" id="message" name="message" rows="4" style="resize:vertical;" data-es-ph="Cuéntanos tu experiencia, tus objetivos o cuándo te gustaría empezar..." data-en-ph="Tell us your experience, your goals or when you'd like to start..." placeholder="Cuéntanos tu experiencia, tus objetivos o cuándo te gustaría empezar..."></textarea>
+          </div>
+          <button type="submit" class="btn-accent btn-wa" style="padding:1rem; font-size:1.05rem; width:100%;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.519z"/></svg>
+            <span data-es="Enviar por WhatsApp" data-en="Send via WhatsApp">Enviar por WhatsApp</span>
+          </button>
+          <p style="font-size:0.8rem; color:var(--muted-dark); text-align:center;" data-es="Se abrirá WhatsApp con tu mensaje listo para enviar." data-en="WhatsApp will open with your message ready to send.">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer style="background: var(--surface); border-top:1px solid var(--border); padding: 3.5rem 1.5rem 2rem;">
+  <div style="max-width:1240px; margin:0 auto;">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:2.5rem; margin-bottom:2.5rem;">
+      <div style="max-width:280px;">
+        <a href="#hero" class="brand" style="margin-bottom:1rem;">
+          <img src="assets/logo.jpg" class="logo-invert" alt="Training Camp Pisac" style="width:46px; height:46px; object-fit:contain;" />
+          <span class="brand-word">Training Camp<span class="sub">Pisac</span></span>
+        </a>
+        <p style="font-size:0.85rem; color:var(--muted); line-height:1.6;" data-es="Artes marciales y gimnasio en el Valle Sagrado. Muay Thai · Boxeo · MMA · Funcional." data-en="Martial arts & gym in the Sacred Valley. Muay Thai · Boxing · MMA · Functional.">Artes marciales y gimnasio en el Valle Sagrado. Muay Thai · Boxeo · MMA · Funcional.</p>
+      </div>
+
+      <div style="display:flex; gap:2rem; flex-wrap:wrap;">
+        <a href="#disciplinas" class="nav-link" data-es="Disciplinas" data-en="Disciplines">Disciplinas</a>
+        <a href="#nosotros" class="nav-link" data-es="Nosotros" data-en="About">Nosotros</a>
+        <a href="#horarios" class="nav-link" data-es="Horarios" data-en="Schedule">Horarios</a>
+        <a href="#precios" class="nav-link" data-es="Planes" data-en="Plans">Planes</a>
+        <a href="#contacto" class="nav-link" data-es="Contacto" data-en="Contact">Contacto</a>
+      </div>
+
+      <div style="display:flex; gap:0.75rem;">
+        <a href="https://www.facebook.com/trainingcamppisac" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="https://www.instagram.com/trainingscamp_pisac/" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="#" class="social-btn js-wa" aria-label="WhatsApp" data-wa-es="Hola Training Camp Pisac" data-wa-en="Hi Training Camp Pisac"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.519z"/></svg></a>
+      </div>
+    </div>
+
+    <div style="border-top:1px solid var(--border); padding-top:1.5rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem;">
+      <p style="font-size:0.8rem; color:var(--muted-dark);">© <span id="year">2026</span> Training Camp Pisac · Omar Rondón. <span data-es="Todos los derechos reservados." data-en="All rights reserved.">Todos los derechos reservados.</span></p>
+      <p style="font-size:0.8rem; color:var(--muted-dark);" data-es="Písac · Valle Sagrado · Cusco, Perú" data-en="Písac · Sacred Valley · Cusco, Peru">Písac · Valle Sagrado · Cusco, Perú</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a href="#" class="wa-float js-wa" aria-label="WhatsApp" data-wa-es="Hola Training Camp Pisac, quiero más información para entrenar." data-wa-en="Hi Training Camp Pisac, I'd like info about training.">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.519zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.612-.916-2.207-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+</a>
+
+<!-- ===================== JS ===================== -->
+<script>
+  // ---- WhatsApp config ----
+  // TODO: Omar — reemplaza por el número real (formato internacional sin +, ej. 51984XXXXXX)
+  const WHATSAPP_NUMBER = '51984000000';
+  const waLink = (msg) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg || '')}`;
+
+  // ---- i18n ----
+  function applyLang(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-es]').forEach(el => {
+      const val = el.getAttribute('data-' + lang);
+      if (val !== null) el.textContent = val;
+    });
+    document.querySelectorAll('[data-es-ph]').forEach(el => {
+      const val = el.getAttribute('data-' + lang + '-ph');
+      if (val !== null) el.placeholder = val;
+    });
+    document.querySelectorAll('.js-wa').forEach(a => {
+      const msg = a.getAttribute('data-wa-' + lang);
+      a.href = waLink(msg);
+    });
+    document.querySelectorAll('[data-setlang]').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-setlang') === lang);
+    });
+    try { localStorage.setItem('tcp-lang', lang); } catch (e) {}
+  }
+
+  document.querySelectorAll('[data-setlang]').forEach(btn => {
+    btn.addEventListener('click', () => applyLang(btn.getAttribute('data-setlang')));
+  });
+
+  // Default: saved choice → else browser language → else Spanish
+  let initial = 'es';
+  try {
+    const saved = localStorage.getItem('tcp-lang');
+    if (saved) initial = saved;
+    else if ((navigator.language || '').toLowerCase().startsWith('en')) initial = 'en';
+  } catch (e) {}
+  applyLang(initial);
+
+  // ---- Year ----
+  try { document.getElementById('year').textContent = new Date().getFullYear(); } catch (e) {}
+
+  // ---- Navbar scroll ----
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // ---- Mobile menu ----
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+
+  // ---- Scroll reveal ----
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => revealObserver.observe(el));
+
+  // ---- Counters ----
+  function animateCounter(el, target, suffix) {
+    const start = performance.now();
+    const dur = 1600;
+    function frame(now) {
+      const p = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.floor(eased * target).toLocaleString('es-PE') + (suffix || '');
+      if (p < 1) requestAnimationFrame(frame);
+      else el.textContent = target.toLocaleString('es-PE') + (suffix || '');
+    }
+    requestAnimationFrame(frame);
+  }
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        animateCounter(el, parseInt(el.getAttribute('data-counter'), 10), el.getAttribute('data-suffix'));
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-counter]').forEach(el => counterObserver.observe(el));
+
+  // ---- FAQ ----
+  function toggleFaq(id) {
+    const item = document.getElementById(id);
+    const answer = document.getElementById(id + '-answer');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(el => {
+      el.classList.remove('open');
+      const a = el.querySelector('.faq-a'); if (a) a.classList.remove('open');
+    });
+    if (!isOpen) { item.classList.add('open'); answer.classList.add('open'); }
+  }
+
+  // ---- Contact form → WhatsApp ----
+  function handleSubmit(event) {
+    event.preventDefault();
+    const lang = document.documentElement.lang || 'es';
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const goal = document.getElementById('goal').value;
+    const message = document.getElementById('message').value.trim();
+    let text;
+    if (lang === 'en') {
+      text = `Hi Training Camp Pisac! 👋\nName: ${name}\nPhone: ${phone}\nInterested in: ${goal}\n${message ? 'Message: ' + message : ''}`;
+    } else {
+      text = `¡Hola Training Camp Pisac! 👋\nNombre: ${name}\nTeléfono: ${phone}\nQuiero entrenar: ${goal}\n${message ? 'Mensaje: ' + message : ''}`;
+    }
+    window.open(waLink(text), '_blank');
+  }
+</script>
+
+</body>
+</html>
